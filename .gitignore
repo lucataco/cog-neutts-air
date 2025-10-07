@@ -1,0 +1,59 @@
+# Cog artifacts
+.cog/
+*.pth
+*.pt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output files
+*.wav
+test_output/
+outputs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# But keep sample audio files
+!samples/*.wav
+!samples/*.txt
+
+.cog
+checkpoints/

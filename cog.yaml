@@ -1,0 +1,25 @@
+# Configuration for Cog ⚙️
+# Reference: https://cog.run/yaml
+
+build:
+  # set to true if your model requires a GPU
+  gpu: true
+  cuda: "12.4"
+  # a list of ubuntu apt packages to install
+  system_packages:
+    - "espeak"
+    - "git"
+    - "libsndfile1"
+
+  # python version in the form '3.11' or '3.11.4'
+  python_version: "3.11"
+
+  # path to a Python requirements.txt file
+  python_requirements: requirements.txt
+
+  # commands run after the environment is setup
+  run:
+    - "git clone --depth 1 https://github.com/neuphonic/neutts-air.git neutts-air"
+
+# predict.py defines how predictions are run on your model
+predict: "predict.py:Predictor"
