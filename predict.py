@@ -3,43 +3,26 @@
 
 import os
 import sys
-import tempfile
-from cog import BasePredictor, Input, Path
-import soundfile as sf
 import torch
-
-# Ensure local cloned NeuTTS Air source is on the module path
-_repo_candidates = [
-    os.path.abspath("neutts-air"),
-    os.path.abspath(os.path.join(os.path.dirname(__file__), "neutts-air")),
-    "/src/neutts-air",
-    "/neutts-air",
-]
-for _path in _repo_candidates:
-    if os.path.isdir(_path) and _path not in sys.path:
-        sys.path.append(_path)
-
-try:
-    from neuttsair.neutts import NeuTTSAir
-except ModuleNotFoundError:
-    from neutts_air.neutts import NeuTTSAir
-
+import tempfile
+import soundfile as sf
+from cog import BasePredictor, Input, Path
+sys.path.append("/neutts-air")
+from neuttsair.neutts import NeuTTSAir
 
 class Predictor(BasePredictor):
     def setup(self) -> None:
         """Load the model into memory to make running multiple predictions efficient"""
-        # Prefer CPU by default for stability; enable CUDA by setting USE_CUDA=1
-        use_cuda = os.environ.get("USE_CUDA", "0") == "1" and torch.cuda.is_available()
-        device = "cuda" if use_cuda else "cpu"
+        device = "cuda" if torch.cuda.is_available() else "cpu"
         backbone_device = device
         codec_device = device
         print(f"Using device: {device}")
 
         # Use local checkpoints for backbone if present; else default to HF repo name
-        backbone_repo = "./checkpoints"
+        weights_path = "checkpoints"
 
         self.tts = NeuTTSAir(
-            backbone_repo=backbone_repo,
+            backbone_repo=weights_path,
             backbone_device=backbone_device,
             codec_repo="neuphonic/neucodec",
             codec_device=codec_device

@@ -4,7 +4,7 @@
 build:
   # set to true if your model requires a GPU
   gpu: true
-  cuda: "12.4"
+  cuda: "12.8"
   # a list of ubuntu apt packages to install
   system_packages:
     - "espeak"
@@ -19,7 +19,7 @@ build:
 
   # commands run after the environment is setup
   run:
-    - "git clone --depth 1 https://github.com/neuphonic/neutts-air.git neutts-air"
+    - "git clone https://github.com/neuphonic/neutts-air.git neutts-air"
 
 # predict.py defines how predictions are run on your model
 predict: "predict.py:Predictor"
